@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>API Inventario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>API Inventario</h1>
+
+    <section>
+        <h2>Configuración</h2>
+
+        <label>URL base de la API:</label>
+        <input type="text" id="baseUrl" value="http://localhost:5460" size="40">
+
+        <button onclick="probarConexion()">Probar conexión</button>
+    </section>
+
+    <section>
+        <h2>Autenticación</h2>
+
+        <input type="text" id="loginUsuario" placeholder="Usuario" value="admin">
+        <input type="password" id="loginContrasena" placeholder="Contraseña" value="12345">
+
+        <button onclick="login()">Iniciar sesión</button>
+
+        <p><strong>Token:</strong></p>
+        <textarea id="token" rows="4"></textarea>
+    </section>
+
+    <section>
+        <h2>Categorías</h2>
+
+        <h3>Crear categoría</h3>
+        <input type="text" id="catNombre" placeholder="Nombre categoría">
+        <input type="text" id="catEstado" placeholder="Estado" value="Activo">
+        <button onclick="crearCategoria()">Crear</button>
+
+        <h3>Listar categorías</h3>
+        <button onclick="listarCategorias()">Listar categorías</button>
+
+        <h3>Obtener / Actualizar / Eliminar categoría</h3>
+        <input type="number" id="catId" placeholder="ID categoría">
+        <input type="text" id="catNombreUpdate" placeholder="Nuevo nombre">
+        <input type="text" id="catEstadoUpdate" placeholder="Nuevo estado" value="Activo">
+
+        <button onclick="obtenerCategoria()">Obtener</button>
+        <button onclick="actualizarCategoria()">Actualizar</button>
+        <button onclick="eliminarCategoria()">Eliminar</button>
+    </section>
+
+    <section>
+        <h2>Productos</h2>
+
+        <h3>Crear producto</h3>
+        <input type="text" id="prodCodigo" placeholder="Código">
+        <input type="text" id="prodNombre" placeholder="Nombre">
+        <input type="number" id="prodCategoria" placeholder="ID Categoría" min="1" oninput="minimoUno(this)">
+        <input type="number" id="prodPrecio" placeholder="Precio" step="0.01" min="1" value="1" oninput="noNegativo(this)">
+        <input type="text" id="prodEstado" placeholder="Estado" value="Activo">
+
+        <button onclick="crearProducto()">Crear producto</button>
+
+        <h3>Listar productos con filtros</h3>
+        <input type="text" id="search" placeholder="Buscar por nombre">
+        <input type="number" id="filterCategoria" placeholder="ID categoría">
+        <input type="text" id="filterEstado" placeholder="Estado">
+
+        <input type="number" id="page" value="1" min="1" placeholder="Página" oninput="minimoUno(this)">
+        <input type="number" id="pageSize" value="10" min="1" placeholder="Tamaño página" oninput="minimoUno(this)">
+
+        <select id="sortBy">
+            <option value="nombre">Nombre</option>
+            <option value="codigo">Código</option>
+            <option value="precio">Precio</option>
+            <option value="fecha">Fecha</option>
+        </select>
+
+        <select id="sortDir">
+            <option value="asc">Ascendente</option>
+            <option value="desc">Descendente</option>
+        </select>
+
+        <button onclick="listarProductos()">Listar productos</button>
+
+        <h3>Obtener / Actualizar / Eliminar producto</h3>
+        <input type="number" id="prodId" placeholder="ID producto" min="1" oninput="minimoUno(this)">
+        <input type="text" id="prodNombreUpdate" placeholder="Nuevo nombre">
+        <input type="number" id="prodCategoriaUpdate" placeholder="Nueva categoría" min="1" oninput="minimoUno(this)">
+        <input type="number" id="prodPrecioUpdate" placeholder="Nuevo precio" step="0.01" min="1" value="1" oninput="noNegativo(this)">
+        <input type="text" id="prodEstadoUpdate" placeholder="Nuevo estado" value="Activo">
+
+        <button onclick="obtenerProducto()">Obtener</button>
+        <button onclick="actualizarProducto()">Actualizar</button>
+        <button onclick="eliminarProducto()">Eliminar</button>
+
+        <h3>Activar / Desactivar producto</h3>
+        <input type="number" id="prodEstadoId" placeholder="ID producto" min="1" oninput="minimoUno(this)">
+        <button onclick="activarProducto()">Activar</button>
+        <button onclick="desactivarProducto()">Desactivar</button>
+    </section>
+
+    <section>
+        <h2>Inventario</h2>
+
+        <h3>Registrar movimiento</h3>
+        <input type="number" id="movProducto" placeholder="ID Producto">
+
+        <select id="movTipo">
+            <option value="Entrada">Entrada</option>
+            <option value="Salida">Salida</option>
+        </select>
+
+        <input type="number" id="movCantidad" placeholder="Cantidad" min="1" value="1" oninput="minimoUno(this)">
+        <input type="text" id="movReferencia" placeholder="Referencia">
+
+        <button onclick="registrarMovimiento()">Registrar movimiento</button>
+
+        <h3>Kardex de producto</h3>
+        <input type="number" id="kardexProducto" placeholder="ID Producto" min="1" oninput="minimoUno(this)">
+        <button onclick="verKardex()">Ver kardex</button>
+
+        <h3>Reporte de stock</h3>
+        <input type="number" id="stockCategoria" placeholder="ID Categoría opcional">
+        <input type="number" id="stockThreshold" placeholder="Umbral opcional">
+
+        <label>
+            <input type="checkbox" id="belowThresholdOnly">
+            Solo debajo del umbral
+        </label>
+
+        <button onclick="verStock()">Ver stock</button>
+    </section>
+
+    <section>
+        <h2>Resultado</h2>
+        <pre id="resultado">Aquí aparecerán las respuestas de la API...</pre>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>
