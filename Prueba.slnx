@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Database/">
+    <File Path="../../../OneDrive/Documentos/SQL Server Management Studio/Prueba.sql" />
+  </Folder>
+  <Project Path="Prueba.ApiService/Prueba.ApiService.csproj" />
+  <Project Path="Prueba.AppHost/Prueba.AppHost.csproj" />
+  <Project Path="Prueba.ServiceDefaults/Prueba.ServiceDefaults.csproj" />
+  <Project Path="Prueba.Web/Prueba.Web.csproj" />
+</Solution>
